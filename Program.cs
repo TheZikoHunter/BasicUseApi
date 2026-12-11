@@ -94,10 +94,10 @@ userRoutes.MapPut("/me", (UpdateUserRequest request, ClaimsPrincipal principal, 
         return Results.Unauthorized();
     }
 
-    var result = users.Update(userId.Value, request.Email, request.DisplayName);
-    return result switch
+    var update = users.Update(userId.Value, request.Email, request.DisplayName);
+    return update.Result switch
     {
-        UserUpdateResult.Updated => Results.Ok(UserStore.ToProfile(users.Get(userId.Value)!)),
+        UserUpdateResult.Updated => Results.Ok(UserStore.ToProfile(update.Account!)),
         UserUpdateResult.EmailAlreadyExists => Results.Conflict(new { message = "An account with this email already exists." }),
         _ => Results.NotFound()
     };

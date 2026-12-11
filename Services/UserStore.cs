@@ -77,26 +77,26 @@ public sealed class UserStore
         }
     }
 
-    public UserUpdateResult Update(Guid id, string email, string displayName)
+    public (UserUpdateResult Result, UserAccount? Account) Update(Guid id, string email, string displayName)
     {
         var normalizedEmail = NormalizeEmail(email);
         lock (_lock)
         {
             if (!_users.TryGetValue(id, out var existing))
             {
-                return UserUpdateResult.NotFound;
+                return (UserUpdateResult.NotFound, null);
             }
 
             if (_userIdsByEmail.TryGetValue(normalizedEmail, out var otherUserId) && otherUserId != id)
             {
-                return UserUpdateResult.EmailAlreadyExists;
+                return (UserUpdateResult.EmailAlreadyExists, null);
             }
 
             _userIdsByEmail.Remove(existing.Email);
             var updated = existing with { Email = normalizedEmail, DisplayName = displayName.Trim() };
             _users[id] = updated;
             _userIdsByEmail.Add(normalizedEmail, id);
-            return UserUpdateResult.Updated;
+            return (UserUpdateResult.Updated, updated);
         }
     }
 
