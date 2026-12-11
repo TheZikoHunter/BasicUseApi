@@ -83,7 +83,7 @@
     ]
   },
   "packageFolders": {
-    "/tmp/codeql-scratch-57af1e0bf5a80ce1/dbs/csharp/working/packages": {}
+    "/home/runner/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
@@ -91,7 +91,7 @@
       "projectUniqueName": "/home/runner/work/BasicUseApi/BasicUseApi/BasicUseApi.csproj",
       "projectName": "BasicUseApi",
       "projectPath": "/home/runner/work/BasicUseApi/BasicUseApi/BasicUseApi.csproj",
-      "packagesPath": "/tmp/codeql-scratch-57af1e0bf5a80ce1/dbs/csharp/working/packages",
+      "packagesPath": "/home/runner/.nuget/packages/",
       "outputPath": "/home/runner/work/BasicUseApi/BasicUseApi/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
@@ -143,20 +143,6 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[10.0.15, 10.0.15]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Host.linux-x64",
-            "version": "[10.0.15, 10.0.15]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Ref",
-            "version": "[10.0.15, 10.0.15]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.AspNetCore.App": {
             "privateAssets": "none"
