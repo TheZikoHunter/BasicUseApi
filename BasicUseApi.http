@@ -1,0 +1,45 @@
+@BasicUseApi_HostAddress = http://localhost:5298
+
+POST {{BasicUseApi_HostAddress}}/api/auth/register
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "correct-horse-battery-staple",
+  "displayName": "Jane Doe"
+}
+
+###
+
+POST {{BasicUseApi_HostAddress}}/api/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "correct-horse-battery-staple"
+}
+
+###
+
+GET {{BasicUseApi_HostAddress}}/api/users/me
+Accept: application/json
+# Add the returned access token to the Authorization header before sending.
+
+###
+
+PUT {{BasicUseApi_HostAddress}}/api/users/me
+Accept: application/json
+Content-Type: application/json
+# Add the returned access token to the Authorization header before sending.
+
+{
+  "email": "jane@example.com",
+  "displayName": "Jane Smith"
+}
+
+###
+
+DELETE {{BasicUseApi_HostAddress}}/api/users/me
+# Add the returned access token to the Authorization header before sending.
