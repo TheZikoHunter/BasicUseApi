@@ -34,6 +34,6 @@ as a development example; use persistent storage, distributed/revocable token
 management, rate limiting, and an appropriate account-administration policy
 before deploying a production user-management service.
 
-Try the sample requests in `BasicUseApi.http`. Replace the sample token there
-with the `accessToken` returned by registration or login before calling user
+Try the sample requests in `BasicUseApi.http`. Add the `accessToken` returned
+by registration or login to the Authorization header before calling user
 endpoints.
